@@ -93,8 +93,19 @@
           cada vez que cambie el acervo del proyecto.
         </div>
       </div>`;
-    if(oldFooter) wrap.insertBefore(details,oldFooter);
-    else wrap.appendChild(details);
+    if(oldFooter) {
+      wrap.insertBefore(details,oldFooter);
+      const contact=document.createElement('div');
+      contact.className='footer-contact';
+      contact.innerHTML='Comentarios o sugerencias: <a href="mailto:roberto.hinojosa@iecm.mx">roberto.hinojosa@iecm.mx</a>';
+      oldFooter.insertAdjacentElement('beforebegin',contact);
+    } else {
+      wrap.appendChild(details);
+      const contact=document.createElement('div');
+      contact.className='footer-contact';
+      contact.innerHTML='Comentarios o sugerencias: <a href="mailto:roberto.hinojosa@iecm.mx">roberto.hinojosa@iecm.mx</a>';
+      wrap.appendChild(contact);
+    }
   }
 
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot);
